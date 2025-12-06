@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Bad Apple Evrywere",
+  "version": "1.0",
+  "description": "Modify YouTube to replace everything with bad apple",
+  "permissions": ["tabs"],
+  "host_permissions": ["*://www.youtube.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page_inject.js"],
+      "matches": ["*://www.youtube.com/*"]
+    }
+  ]
+}
